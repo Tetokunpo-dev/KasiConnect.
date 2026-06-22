@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - KasiConnect</title>
+    <meta name="description" content="Create your free KasiConnect account and start trading skills in your township today.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">K</div>
+                Kasi<span>Connect</span>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html#how-it-works" class="nav-link">How It Works</a></li>
+                <li><a href="index.html#explore-skills" class="nav-link">Browse Skills</a></li>
+                <li>
+                    <div class="nav-buttons" style="display:flex;gap:10px;">
+                        <a href="login.html" class="btn btn--secondary btn-sm">Sign In</a>
+                        <a href="register.html" class="btn btn--primary btn-sm">Register</a>
+                    </div>
+                </li>
+            </ul>
+            <button class="btn-mobile-nav" id="mobile-nav-toggle">&#9776;</button>
+        </div>
+    </header>
+
+    <div class="auth-page">
+        <div class="auth-card" style="max-width: 520px;">
+            <div class="auth-header">
+                <h2 class="auth-title">Create Your Account</h2>
+                <p class="auth-subtitle">Already have one? <a href="login.html">Sign In</a></p>
+            </div>
+
+            <!-- Role Selection Cards -->
+            <div class="form-group">
+                <label class="form-label">I want to join as a:</label>
+                <div class="role-select-grid">
+                    <label class="role-select-card selected--seller" id="card-seller" onclick="selectRole('seller')">
+                        <input type="radio" name="role" value="seller" checked>
+                        <span class="role-select-card-icon">🛠️</span>
+                        <div class="role-select-card-title">Seller</div>
+                        <div class="role-select-card-desc">I have skills to offer and want to list my services</div>
+                    </label>
+                    <label class="role-select-card" id="card-buyer" onclick="selectRole('buyer')">
+                        <input type="radio" name="role" value="buyer">
+                        <span class="role-select-card-icon">🛒</span>
+                        <div class="role-select-card-title">Buyer</div>
+                        <div class="role-select-card-desc">I'm looking for skills to trade or barter with</div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-error" id="auth-error"></div>
+
+            <form id="register-form" action="register.php" method="POST">
+                <input type="hidden" name="role" id="role-input" value="seller">
+
+                <div class="form-group">
+                    <label class="form-label" for="name">Full Name</label>
+                    <input type="text" name="name" id="name" class="form-input" placeholder="e.g. Sipho Ndlovu" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input type="email" name="email" id="email" class="form-input" placeholder="e.g. sipho@example.com" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Phone Number</label>
+                        <input type="tel" name="phone" id="phone" class="form-input" placeholder="e.g. 0712345678" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="township">Your Township</label>
+                        <select name="township" id="township" class="form-input" required>
+                            <option value="">Select Township</option>
+                            <option value="Soweto">Soweto</option>
+                            <option value="Khayelitsha">Khayelitsha</option>
+                            <option value="Umlazi">Umlazi</option>
+                            <option value="Alexandra">Alexandra</option>
+                            <option value="Mitchells Plain">Mitchells Plain</option>
+                            <option value="Tembisa">Tembisa</option>
+                            <option value="Mamelodi">Mamelodi</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" name="password" id="password" class="form-input" placeholder="Min. 6 characters" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="confirm_password">Confirm Password</label>
+                    <input type="password" name="confirm_password" id="confirm_password" class="form-input" placeholder="Repeat password" required>
+                </div>
+
+                <button type="submit" class="btn btn--primary auth-btn" id="btn-register-submit">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Role card selection toggle
+        function selectRole(role) {
+            document.getElementById('card-seller').classList.remove('selected--seller');
+            document.getElementById('card-buyer').classList.remove('selected--buyer');
+            document.getElementById('role-input').value = role;
+            if (role === 'seller') {
+                document.getElementById('card-seller').classList.add('selected--seller');
+            } else {
+                document.getElementById('card-buyer').classList.add('selected--buyer');
+            }
+        }
+    </script>
+</body>
+</html>

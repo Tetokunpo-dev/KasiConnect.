@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyer Dashboard - KasiConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">K</div>
+                Kasi<span>Connect</span>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html#explore-skills" class="nav-link">Browse Skills</a></li>
+                <li><a href="buyer_dashboard.html" class="nav-link active">My Dashboard</a></li>
+                <li>
+                    <div class="nav-buttons" style="display:flex;gap:10px;align-items:center;">
+                        <span class="role-badge role-badge--buyer">🛒 Buyer</span>
+                        <a href="index.html" class="btn btn--secondary btn-sm">Logout</a>
+                    </div>
+                </li>
+            </ul>
+            <button class="btn-mobile-nav" id="mobile-nav-toggle">&#9776;</button>
+        </div>
+    </header>
+
+    <div class="container dashboard-container">
+
+        <!-- Stats Row -->
+        <div class="stats-row">
+            <div class="stat-card stat-card--blue">
+                <div class="stat-card-icon">📤</div>
+                <div class="stat-card-value">4</div>
+                <div class="stat-card-label">Proposals Sent</div>
+            </div>
+            <div class="stat-card stat-card--green">
+                <div class="stat-card-icon">✅</div>
+                <div class="stat-card-value">2</div>
+                <div class="stat-card-label">Trades Accepted</div>
+            </div>
+            <div class="stat-card stat-card--gold">
+                <div class="stat-card-icon">⏳</div>
+                <div class="stat-card-value">1</div>
+                <div class="stat-card-label">Pending Responses</div>
+            </div>
+            <div class="stat-card stat-card--red">
+                <div class="stat-card-icon">❌</div>
+                <div class="stat-card-value">1</div>
+                <div class="stat-card-label">Declined</div>
+            </div>
+        </div>
+
+        <!-- Profile Header -->
+        <header class="dashboard-header">
+            <div class="user-profile-summary">
+                <div class="profile-avatar" style="background:linear-gradient(135deg, #6366f1, #818cf8);">ZK</div>
+                <div>
+                    <h1 class="profile-name">Zanele Khumalo <span class="role-badge role-badge--buyer" style="font-size:0.7rem;vertical-align:middle;">🛒 Buyer</span></h1>
+                    <div class="profile-meta">
+                        <span>📍 Alexandra</span>
+                        <span style="margin:0 8px;">•</span>
+                        <span>📧 zanele@example.com</span>
+                        <span style="margin:0 8px;">•</span>
+                        <span>📞 0745 678 901</span>
+                    </div>
+                </div>
+            </div>
+            <a href="index.html#explore-skills" class="btn btn--primary">🔍 Browse Skills</a>
+        </header>
+
+        <div class="dashboard-grid">
+
+            <!-- My Outgoing Trade Proposals -->
+            <section class="dashboard-section" id="outgoing-proposals">
+                <h2 class="dashboard-section-title">
+                    My Trade Proposals
+                    <span style="background:rgba(99,102,241,0.1);color:#818cf8;font-size:0.8rem;padding:4px 10px;border-radius:20px;font-weight:700;">4 Sent</span>
+                </h2>
+
+                <!-- Accepted Proposal -->
+                <div class="request-card">
+                    <div class="request-header">
+                        <div>
+                            <span class="request-sender">Sent to: Sipho Ndlovu</span>
+                            <div style="font-size:0.85rem;color:var(--clr-text-muted);margin-top:4px;">For listing: <strong>Professional Plumbing Repairs</strong></div>
+                        </div>
+                        <span class="request-badge request-badge--accepted">Accepted</span>
+                    </div>
+                    <p class="request-body"><strong>Your Proposal:</strong><br>Hey Sipho! I can sew two custom outfits/dresses for your kids in exchange for you fixing my kitchen sink leakage.</p>
+                    <div style="font-size:0.85rem;background:rgba(16,185,129,0.1);color:#10b981;padding:12px;border-radius:var(--border-radius-sm);border:1px solid rgba(16,185,129,0.2);">
+                        <strong>🎉 Trade Accepted!</strong> Contact Sipho at 0712 345 678 to arrange the meetup.
+                    </div>
+                </div>
+
+                <!-- Pending Proposal -->
+                <div class="request-card">
+                    <div class="request-header">
+                        <div>
+                            <span class="request-sender">Sent to: Lerato Mokwena</span>
+                            <div style="font-size:0.85rem;color:var(--clr-text-muted);margin-top:4px;">For listing: <strong>Computer Literacy & Coding Basics</strong></div>
+                        </div>
+                        <span class="request-badge request-badge--pending">Pending</span>
+                    </div>
+                    <p class="request-body"><strong>Your Proposal:</strong><br>Hi Lerato! I can make you a traditional shweshwe outfit in return for two sessions of Excel training for my business.</p>
+                    <div style="font-size:0.85rem;color:var(--clr-text-muted);font-style:italic;">⏳ Waiting for Lerato to respond...</div>
+                </div>
+
+                <!-- Accepted Proposal 2 -->
+                <div class="request-card">
+                    <div class="request-header">
+                        <div>
+                            <span class="request-sender">Sent to: Thabo Maseko</span>
+                            <div style="font-size:0.85rem;color:var(--clr-text-muted);margin-top:4px;">For listing: <strong>Electrical Wiring & DB Boards</strong></div>
+                        </div>
+                        <span class="request-badge request-badge--accepted">Accepted</span>
+                    </div>
+                    <p class="request-body"><strong>Your Proposal:</strong><br>Hi Thabo, I need a wall socket fixed. I can do hair braiding for your sister in return?</p>
+                    <div style="font-size:0.85rem;background:rgba(16,185,129,0.1);color:#10b981;padding:12px;border-radius:var(--border-radius-sm);border:1px solid rgba(16,185,129,0.2);">
+                        <strong>🎉 Trade Accepted!</strong> Contact Thabo at 0634 567 890.
+                    </div>
+                </div>
+
+                <!-- Declined Proposal -->
+                <div class="request-card">
+                    <div class="request-header">
+                        <div>
+                            <span class="request-sender">Sent to: Lerato Mokwena</span>
+                            <div style="font-size:0.85rem;color:var(--clr-text-muted);margin-top:4px;">For listing: <strong>Traditional Catering & Cooking</strong></div>
+                        </div>
+                        <span class="request-badge request-badge--declined">Declined</span>
+                    </div>
+                    <p class="request-body"><strong>Your Proposal:</strong><br>Can you cater for my birthday party? I can offer sewing lessons for two weeks.</p>
+                    <div style="font-size:0.85rem;color:var(--clr-text-muted);">This proposal was declined. Try browsing for other listings!</div>
+                </div>
+            </section>
+
+            <!-- Browse More Skills Prompt -->
+            <section class="dashboard-section">
+                <h2 class="dashboard-section-title">Looking for Something?</h2>
+                <div style="text-align:center;padding:40px 20px;">
+                    <div style="font-size:3.5rem;margin-bottom:20px;">🔍</div>
+                    <h3 style="margin-bottom:12px;">Find Skills in Your Kasi</h3>
+                    <p style="color:var(--clr-text-muted);margin-bottom:24px;max-width:400px;margin-left:auto;margin-right:auto;">Browse available skill listings from sellers in Soweto, Khayelitsha, Umlazi, Alexandra, and more. Send a trade proposal to get started!</p>
+                    <a href="index.html#explore-skills" class="btn btn--primary">Explore Skill Market</a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 KasiConnect. All rights reserved. Made with ❤️ in South Africa.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-icon">F</a>
+                    <a href="#" class="social-icon">T</a>
+                    <a href="#" class="social-icon">I</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
